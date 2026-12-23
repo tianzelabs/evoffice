@@ -1,10 +1,10 @@
-# SKIT · Some Kind of Intelligent Thing
+# SKIT — Some Kind of Intelligent Thing
 
-## 转生成为几乎没有参数的数据库，却莫名其妙地觉醒了学习与进化的能力，既然如此，就试着成为某种智能的东西吧！
+## 《转生成为几乎没有参数的数据库，却莫名其妙地觉醒了学习与进化的能力，既然如此，就试着成为某种智能的东西吧！》
 
-*I Reincarnated as a Database with Barely Any Parameters, Somehow Unlocked the Ability to Learn and Evolve, and Figured I’d Try Becoming Some Kind of Intelligent Thing!*
+*Reincarnated as a Database with Barely Any Parameters, I Somehow Unlocked the Ability to Learn and Evolve, So I Guess I'll Try Becoming Some Kind of Intelligent Thing!*
 
-### 卷零 · 起初，只有数据 / Volume 0 · In the Beginning, There Was Data
+### 卷零 · 起初，只有数据 / Volume 0 — In the Beginning, There Was Data.
 
 王都向勇者寄出一名贤者。包裹里只有一个数据库文件和一顶用发票折成的纸帽。勇者还欠旅店八个铜子，贤者只想住进柜台底下那口十六度的冰箱。好在后院有位六岁的雇主，出十四个铜子请他们猜下一声铃。坏在井里已经有人抢答了。
 
