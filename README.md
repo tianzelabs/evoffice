@@ -1,74 +1,40 @@
-# EvOffice
+# SKIT · Inspectable learning and causal attention in SQLite
 
-**A gamified office for studying AI collectives and recursive analytics.**
+## Abstract
 
-![EvOffice cover](docs/office-cover.png)
+SKIT is a pair of executable SQLite experiments on synthetic fixtures. A perceptron records every presentation and weight change and compares its error-driven update with a frozen control. A single causal attention head compares intermediate SQL rows against an independent Python calculation and records one output-only update. The database serves as a computational substrate and an inspectable ledger.
 
-The office is a small, observable research environment: a manager, one or more
-RLM (Recursive Language Model) workers, and a human boss share one public room.
-Agents research, act, explain themselves, test changes on held-out data, and earn
-progress only when the record shows improvement. The pixel world makes the social
-and operational dynamics visible; the ledger makes them measurable.
+## Methods
 
-The current market simulation is a deliberately concrete analytics sandbox, not the
-research goal. It gives the system noisy data, delayed feedback, costs, uncertainty,
-and a scoreboard without claiming that a paper strategy is ready for real trading.
+- **Perceptron.** A two-feature neuron sees four labeled points in a fixed order. The enabled and frozen conditions start with identical zero weights and bias. They differ in whether a prediction error changes the model. The fixed holdout consists of four scaled versions of the training points. Eight further points vary direction and distance to the decision boundary. The original prediction was an improvement of at least 25 percentage points on the fixed holdout. See the [perceptron protocol](experiments/sql-perceptron/README.md) and [directional diagnostic](experiments/sql-perceptron/DIAGNOSTIC.md).
+- **Attention.** Fixed two-dimensional embeddings feed single-head causal attention over two three-token inputs. The second input changes only the final token. The runner compares SQL with independent Python loops, perturbs the final token, and verifies one output-layer SGD step and its durable trace. See the [attention protocol](experiments/sql-attention/README.md).
 
-**EvOffice** is the office experiment inside **Eye of God**: a persistent room
-where a human boss, manager, and AI workers coordinate in public and leave a
-measurable history. Eye of God provides the market-data substrate, god's-eye
-audit, and operating discipline.
+## Results
 
-The two research cases are intentionally separate:
+| Check | Observation |
+| --- | --- |
+| Perceptron holdout | Enabled 4/4, frozen 2/4 |
+| Directional diagnostic | Enabled 8/8, frozen 4/8 |
+| Attention forward pass | 12 legal edges across two sequences, maximum error 0 on the recorded run |
+| Future-token perturbation | Prefix maximum change 0, final-position maximum logit change 0.535910196696 |
+| Output-only update | Training-sample loss 0.689529264341 → 0.658303696267, with one step and four per-weight records readable after reopen |
 
-- [Case A — AI community evolution](docs/case-ai-community.md)
-- [Case B — RLM for analytics](docs/case-rlm-analytics.md)
-  - [RLM → SLM behaviour compilation](docs/case-rlm-to-slm.md)
+The chapter archives contain the [attention rows](https://github.com/tianzelabs/skit/tree/main/001-next-character/artifacts) and the [perceptron rows and interactive replay](https://github.com/tianzelabs/skit/tree/main/002-the-negative-side/artifacts).
 
-Gamification is the shared method layer, not a third blended hypothesis:
-[gamification protocol](docs/gamification-protocol.md).
+## Limitations
 
-This is a personal **hobby research project** and an evolving lab notebook, not a
-commercial product, installable package, or financial service. The GitHub snapshot
-is intended for reading, discussion, and research collaboration; it does not ask
-you to download dependencies or run a production system.
+The perceptron evaluation uses deterministic, hand-selected points and one pass. The attention loss is measured on the sample used for the update. The attention prototype uses frozen embeddings and Q/K/V projections and omits residuals, LayerNorm, MLPs, multiple heads, and backpropagation through attention. These experiments leave generalization, training at scale, and relational performance trade-offs open.
 
-Large raw market snapshots, model transcripts, and transport traces stay outside
-the public snapshot. The repository keeps the source, research design, tests,
-summaries, and selected small examples needed to understand the work.
+## Reproduction
 
-The point is not the game. The point is **agent self-iteration**: a trader that
-changes how it trades, and a record that shows whether the change helped. The
-office is how that becomes visible. A profitable trader that never changes is the
-failure mode, not the goal.
+Use Python 3.9 or later with the standard-library SQLite module. The attention experiment requires SQLite's built-in math functions. Use new paths for fresh runs.
 
-## Layout
+```sh
+python3 -m unittest discover -s tests -v
+out=$(mktemp -d)
+python3 experiments/sql-attention/run.py "$out/attention.sqlite"
+python3 experiments/sql-perceptron/run.py "$out/perceptron.sqlite"
+python3 experiments/sql-perceptron/report.py "$out/perceptron.sqlite" "$out/index.html"
+```
 
-| path | what it is |
-|---|---|
-| `server/` | the world: the only writer, the only place rules live |
-| `agents/common/` | what every agent shares: the office client, the model client |
-| `agents/trader/` | the RLM trader and its always-on watcher |
-| `agents/manager/` | the manager: a strong model with authority over the trader |
-| `web/` | the pixel office, a renderer of the event stream |
-| `research/` | isolated research implementations and experiment contracts |
-| `systemd/` | one user unit per process |
-| `tests/` | |
-| `docs/architecture.md` | how the pieces fit, and why |
-
-Each directory's README says what it owns and — as important — what it does not.
-
-## Status
-
-The v0 office is running as a research prototype: server, public chat, manager,
-RLM trader, held-out evaluator, seasons, XP, leaderboard, and pixel frontend are
-implemented. The code is still experimental and the research claims are open.
-
-See `docs/architecture.md` for the system design and the three research documents
-above for the separate hypotheses, measures, and experiment loops.
-
-## Where things run
-
-Server-primary, like `agent-world`: the canonical checkout is on the production
-server at `~/pixel-office-home/pixel-office`. Market data comes read-only from
-`agent-world`'s ClickHouse (database `traderme`, table `trades`, BTC/USD).
+Open `index.html` in a browser to scrub through training, switch conditions and evaluation sets, and inspect SQL trace rows. The [deployment guide](DEPLOY.md) covers offline use and static hosting. The [main branch](https://github.com/tianzelabs/skit/tree/main) contains the bilingual novel and fixed experiment snapshots.

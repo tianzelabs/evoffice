@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKIT · Perceptron replay</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172519; background: #f5f6ef; }
+  body { max-width: 62rem; margin: auto; padding: 1.5rem; }
+  h1, h2 { margin: 0 0 .65rem; }
+  p { line-height: 1.6; margin: .65rem 0; }
+  section { background: white; border: 1px solid #d5dacd; border-radius: .75rem; padding: 1rem; margin: 1rem 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  input, select { font: inherit; accent-color: #376344; }
+  a { color: #265e42; }
+  svg { width: 100%; max-height: 29rem; display: block; margin: .5rem auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: .38rem .5rem; text-align: left; border-bottom: 1px solid #d5dacd; }
+  pre { background: #eef1e9; padding: .7rem; overflow: auto; }
+  .positive { color: #275b9b; } .negative { color: #b24914; }
+  #step-info, #state { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Perceptron replay</h1>
+<p>Drag the slider to inspect the state after each presentation. The frozen control sees the same points with weight and bias updates disabled.</p>
+<section>
+  <div class="controls">
+    <label>Model <select id="model"><option value="enabled">Updates enabled</option><option value="frozen">Frozen control</option></select></label>
+    <label>Points <select id="split"><option value="train">Training</option><option value="holdout">Original holdout</option><option value="diagnostic">Directional diagnostic</option></select></label>
+    <label>Training step <input id="step" type="range" min="0" value="0" step="1"></label>
+    <output id="step-number" for="step"></output>
+  </div>
+  <p id="state" aria-live="polite"></p>
+  <p id="step-info"></p>
+  <a id="trace-link" href="#trace">Inspect the SQL records for this step</a>
+  <svg id="plot" viewBox="0 0 410 370" role="img" aria-label="Feature points and decision boundary"></svg>
+  <p><span class="positive">Blue +1</span>, <span class="negative">orange −1</span>. Fill shows the label. The outline shows the prediction. The dashed line marks the decision boundary and the thin black ring marks the current training point.</p>
+  <table>
+    <thead><tr><th>Point</th><th>(x₁, x₂)</th><th>Label</th><th>Prediction</th><th>Score</th></tr></thead>
+    <tbody id="point-rows"></tbody>
+  </table>
+</section>
+<section>
+  <h2>Results after training</h2>
+  <table>
+    <thead><tr><th>Evaluation set</th><th>Updates enabled</th><th>Frozen control</th><th>Accuracy gap</th></tr></thead>
+    <tbody id="result-rows"></tbody>
+  </table>
+  <p>The original holdout doubles the magnitude of the training points. The directional diagnostic adds eight points along new directions closer to the hypothesized boundary x₁ = 0. Both sets are excluded from training.</p>
+</section>
+<section id="trace">
+  <h2>SQLite records for the selected step</h2>
+  <p>The model and training example identify the event. Connection rows give the previous weights and their changes. The event gives the previous score, prediction, and bias.</p>
+  <pre id="query"></pre>
+  <pre id="trace-rows"></pre>
+</section>
+<script type="application/json" id="report-data">REPORT_PAYLOAD</script>
+<script>
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("report-data").textContent);
+const model = byId("model");
+const split = byId("split");
+const slider = byId("step");
+const colors = { "1": "#275b9b", "-1": "#b24914" };
+const sign = value => value === 1 ? "+1" : "−1";
+const x = value => 205 + value * 77;
+const y = value => 178 - value * 72;
+const range = 2.2;
+const line = (x1, y1, x2, y2, style) =>
+    `<line x1="${x(x1)}" y1="${y(y1)}" x2="${x(x2)}" y2="${y(y2)}" ${style}/>`;
+const cellRow = values => "<tr>" + values.map(value => `<td>${value}</td>`).join("") + "</tr>";
+
+function render() {
+    const events = data.events.filter(row => row.neuron_id === model.value);
+    slider.max = events.length;
+    const step = Number(slider.value);
+    const current = events[step - 1];
+    const source = current || events[0];
+    const [w1, w2] = source.connections.map(row => row.weight_before + (current ? row.weight_delta : 0));
+    const bias = source.bias_before + (current ? source.bias_delta : 0);
+    const hasBoundary = w1 !== 0 || w2 !== 0;
+    byId("step-number").textContent = `${step} / ${events.length}`;
+    byId("state").textContent = `Weights (${w1}, ${w2}) · Bias ${bias}${hasBoundary ? "" : " · No single decision boundary"}`;
+    byId("step-info").textContent = current
+        ? `Processed training point ${current.position}. Before the update: score ${current.score}, prediction ${sign(current.prediction)}, label ${sign(current.label)}.`
+        : "Initial state. No training points processed.";
+    byId("trace-link").hidden = !current;
+    byId("query").textContent = current ? [
+        "SELECT t.*, c.feature_name, c.weight_before, c.weight_delta",
+        "FROM training_event AS t",
+        "JOIN connection_event AS c USING (neuron_id, example_id)",
+        `WHERE t.neuron_id = '${current.neuron_id}' AND t.example_id = ${current.example_id}`,
+        "ORDER BY c.feature_name;"
+    ].join("\n") : "Select step 1 or later.";
+    byId("trace-rows").textContent = current ? JSON.stringify(current, null, 2) : "";
+
+    let chart = '<defs><clipPath id="frame"><rect x="35" y="19" width="340" height="318"/></clipPath></defs>';
+    for (const tick of [-2, -1, 0, 1, 2]) {
+        const grid = `stroke="${tick === 0 ? "#7d887f" : "#e0e5df"}"`;
+        chart += line(-range, tick, range, tick, grid) + line(tick, -range, tick, range, grid);
+        chart += `<text x="${x(tick)}" y="354" text-anchor="middle">${tick}</text>`;
+        chart += `<text x="30" y="${y(tick) + 4}" text-anchor="end">${tick}</text>`;
+    }
+    chart += '<text x="383" y="354">x₁</text><text x="14" y="21">x₂</text>';
+    if (hasBoundary) {
+        const style = 'clip-path="url(#frame)" stroke="#172519" stroke-width="2" stroke-dasharray="6 4"';
+        chart += Math.abs(w1) >= Math.abs(w2)
+            ? line((-bias + w2 * range) / w1, -range, (-bias - w2 * range) / w1, range, style)
+            : line(-range, (-bias + w1 * range) / w2, range, (-bias - w1 * range) / w2, style);
+    }
+    const displayed = data.points.filter(point => point.split === split.value);
+    const pointRows = [];
+    for (const point of displayed) {
+        const stored = step === events.length && data.predictions.find(row =>
+            row.split === point.split && row.id === point.id && row.neuron_id === model.value);
+        const score = stored ? stored.score : w1 * point.x1 + w2 * point.x2 + bias;
+        const predicted = stored ? stored.prediction : (score >= 0 ? 1 : -1);
+        const center = `cx="${x(point.x1)}" cy="${y(point.x2)}"`;
+        if (point.split === "train" && point.id === current?.example_id) {
+            chart += `<circle ${center} r="12" fill="none" stroke="#172519"/>`;
+        }
+        chart += `<circle ${center} r="7" fill="${colors[point.label]}" stroke="white" stroke-width="3"/>`;
+        chart += `<circle ${center} r="8" fill="none" stroke="${colors[predicted]}" stroke-width="2.5"/>`;
+        pointRows.push(cellRow([point.position, `(${point.x1}, ${point.x2})`, sign(point.label), sign(predicted), score]));
+    }
+    byId("plot").innerHTML = chart;
+    byId("point-rows").innerHTML = pointRows.join("");
+}
+
+for (const control of [model, split, slider]) {
+    control.addEventListener("input", render);
+}
+byId("result-rows").innerHTML = [["holdout", "Original holdout"], ["diagnostic", "Directional diagnostic"]].map(([group, label]) => {
+    const counts = ["enabled", "frozen"].map(condition => {
+        const rows = data.predictions.filter(row => row.split === group && row.neuron_id === condition);
+        return [rows.filter(row => row.label === row.prediction).length, rows.length];
+    });
+    const [enabled, frozen] = counts;
+    const gap = 100 * (enabled[0] / enabled[1] - frozen[0] / frozen[1]);
+    return cellRow([label, enabled.join("/"), frozen.join("/"), `${gap > 0 ? "+" : ""}${gap} percentage points`]);
+}).join("");
+render();
+</script>
+</body>
+</html>
