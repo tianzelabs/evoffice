@@ -1,0 +1,602 @@
+{
+  "example": [
+    {
+      "id": 1,
+      "split": "train",
+      "position": 1,
+      "label": -1
+    },
+    {
+      "id": 2,
+      "split": "train",
+      "position": 2,
+      "label": 1
+    },
+    {
+      "id": 3,
+      "split": "train",
+      "position": 3,
+      "label": -1
+    },
+    {
+      "id": 4,
+      "split": "train",
+      "position": 4,
+      "label": 1
+    },
+    {
+      "id": 5,
+      "split": "holdout",
+      "position": 1,
+      "label": -1
+    },
+    {
+      "id": 6,
+      "split": "holdout",
+      "position": 2,
+      "label": 1
+    },
+    {
+      "id": 7,
+      "split": "holdout",
+      "position": 3,
+      "label": -1
+    },
+    {
+      "id": 8,
+      "split": "holdout",
+      "position": 4,
+      "label": 1
+    }
+  ],
+  "feature": [
+    {
+      "name": "x1"
+    },
+    {
+      "name": "x2"
+    }
+  ],
+  "example_feature": [
+    {
+      "example_id": 1,
+      "feature_name": "x1",
+      "value": -1
+    },
+    {
+      "example_id": 1,
+      "feature_name": "x2",
+      "value": -1
+    },
+    {
+      "example_id": 2,
+      "feature_name": "x1",
+      "value": 1
+    },
+    {
+      "example_id": 2,
+      "feature_name": "x2",
+      "value": -1
+    },
+    {
+      "example_id": 3,
+      "feature_name": "x1",
+      "value": -1
+    },
+    {
+      "example_id": 3,
+      "feature_name": "x2",
+      "value": 1
+    },
+    {
+      "example_id": 4,
+      "feature_name": "x1",
+      "value": 1
+    },
+    {
+      "example_id": 4,
+      "feature_name": "x2",
+      "value": 1
+    },
+    {
+      "example_id": 5,
+      "feature_name": "x1",
+      "value": -2
+    },
+    {
+      "example_id": 5,
+      "feature_name": "x2",
+      "value": -2
+    },
+    {
+      "example_id": 6,
+      "feature_name": "x1",
+      "value": 2
+    },
+    {
+      "example_id": 6,
+      "feature_name": "x2",
+      "value": -2
+    },
+    {
+      "example_id": 7,
+      "feature_name": "x1",
+      "value": -2
+    },
+    {
+      "example_id": 7,
+      "feature_name": "x2",
+      "value": 2
+    },
+    {
+      "example_id": 8,
+      "feature_name": "x1",
+      "value": 2
+    },
+    {
+      "example_id": 8,
+      "feature_name": "x2",
+      "value": 2
+    }
+  ],
+  "neuron": [
+    {
+      "id": "enabled",
+      "updates_enabled": 1,
+      "bias": 0
+    },
+    {
+      "id": "frozen",
+      "updates_enabled": 0,
+      "bias": 0
+    }
+  ],
+  "connection": [
+    {
+      "neuron_id": "enabled",
+      "feature_name": "x1",
+      "weight": 2
+    },
+    {
+      "neuron_id": "enabled",
+      "feature_name": "x2",
+      "weight": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "feature_name": "x1",
+      "weight": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "feature_name": "x2",
+      "weight": 0
+    }
+  ],
+  "training_event": [
+    {
+      "neuron_id": "enabled",
+      "example_id": 1,
+      "score": 0,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 2,
+      "score": -1,
+      "prediction": -1,
+      "bias_before": -1,
+      "bias_delta": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 3,
+      "score": -2,
+      "prediction": -1,
+      "bias_before": 0,
+      "bias_delta": 0
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 4,
+      "score": 2,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 1,
+      "score": 0,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 2,
+      "score": 0,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 3,
+      "score": 0,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 4,
+      "score": 0,
+      "prediction": 1,
+      "bias_before": 0,
+      "bias_delta": 0
+    }
+  ],
+  "connection_event": [
+    {
+      "neuron_id": "enabled",
+      "example_id": 1,
+      "feature_name": "x1",
+      "weight_before": 0,
+      "weight_delta": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 1,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 2,
+      "feature_name": "x1",
+      "weight_before": 1,
+      "weight_delta": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 2,
+      "feature_name": "x2",
+      "weight_before": 1,
+      "weight_delta": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 3,
+      "feature_name": "x1",
+      "weight_before": 2,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 3,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 4,
+      "feature_name": "x1",
+      "weight_before": 2,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 4,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 1,
+      "feature_name": "x1",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 1,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 2,
+      "feature_name": "x1",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 2,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 3,
+      "feature_name": "x1",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 3,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 4,
+      "feature_name": "x1",
+      "weight_before": 0,
+      "weight_delta": 0
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 4,
+      "feature_name": "x2",
+      "weight_before": 0,
+      "weight_delta": 0
+    }
+  ],
+  "prediction": [
+    {
+      "neuron_id": "enabled",
+      "example_id": 1,
+      "score": -2,
+      "label": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 2,
+      "score": 2,
+      "label": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 3,
+      "score": -2,
+      "label": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 4,
+      "score": 2,
+      "label": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 5,
+      "score": -4,
+      "label": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 6,
+      "score": 4,
+      "label": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 7,
+      "score": -4,
+      "label": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 8,
+      "score": 4,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 1,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 2,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 3,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 4,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 5,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 6,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 7,
+      "score": 0,
+      "label": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 8,
+      "score": 0,
+      "label": 1
+    }
+  ],
+  "diagnostic_example": [
+    {
+      "id": 1,
+      "x1": -0.125,
+      "x2": -2.0,
+      "label": -1
+    },
+    {
+      "id": 2,
+      "x1": 0.125,
+      "x2": -2.0,
+      "label": 1
+    },
+    {
+      "id": 3,
+      "x1": -0.125,
+      "x2": 2.0,
+      "label": -1
+    },
+    {
+      "id": 4,
+      "x1": 0.125,
+      "x2": 2.0,
+      "label": 1
+    },
+    {
+      "id": 5,
+      "x1": -0.5,
+      "x2": -1.5,
+      "label": -1
+    },
+    {
+      "id": 6,
+      "x1": 0.5,
+      "x2": -1.5,
+      "label": 1
+    },
+    {
+      "id": 7,
+      "x1": -0.5,
+      "x2": 1.5,
+      "label": -1
+    },
+    {
+      "id": 8,
+      "x1": 0.5,
+      "x2": 1.5,
+      "label": 1
+    }
+  ],
+  "diagnostic_prediction": [
+    {
+      "neuron_id": "enabled",
+      "example_id": 1,
+      "score": -0.25,
+      "prediction": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 2,
+      "score": 0.25,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 3,
+      "score": -0.25,
+      "prediction": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 4,
+      "score": 0.25,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 5,
+      "score": -1.0,
+      "prediction": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 6,
+      "score": 1.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 7,
+      "score": -1.0,
+      "prediction": -1
+    },
+    {
+      "neuron_id": "enabled",
+      "example_id": 8,
+      "score": 1.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 1,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 2,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 3,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 4,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 5,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 6,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 7,
+      "score": 0.0,
+      "prediction": 1
+    },
+    {
+      "neuron_id": "frozen",
+      "example_id": 8,
+      "score": 0.0,
+      "prediction": 1
+    }
+  ]
+}

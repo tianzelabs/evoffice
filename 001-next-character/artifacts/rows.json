@@ -1,0 +1,1634 @@
+{
+  "before": {
+    "token": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "A"
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "B"
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "A"
+      },
+      {
+        "seq": "base",
+        "pos": 3,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "A"
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 3,
+        "symbol": "B"
+      }
+    ],
+    "embedding": [
+      {
+        "symbol": "A",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "symbol": "A",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "symbol": "B",
+        "dim": 0,
+        "value": 0.0
+      },
+      {
+        "symbol": "B",
+        "dim": 1,
+        "value": 1.0
+      }
+    ],
+    "position_embedding": [
+      {
+        "pos": 0,
+        "dim": 0,
+        "value": 0.0
+      },
+      {
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "pos": 1,
+        "dim": 1,
+        "value": -0.25
+      },
+      {
+        "pos": 2,
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "pos": 2,
+        "dim": 1,
+        "value": 0.25
+      }
+    ],
+    "projection": [
+      {
+        "kind": "K",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "K",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.0
+      },
+      {
+        "kind": "K",
+        "src": 1,
+        "dst": 0,
+        "weight": 0.0
+      },
+      {
+        "kind": "K",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      },
+      {
+        "kind": "Q",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "Q",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.0
+      },
+      {
+        "kind": "Q",
+        "src": 1,
+        "dst": 0,
+        "weight": 0.0
+      },
+      {
+        "kind": "Q",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      },
+      {
+        "kind": "V",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "V",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.5
+      },
+      {
+        "kind": "V",
+        "src": 1,
+        "dst": 0,
+        "weight": -0.5
+      },
+      {
+        "kind": "V",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      }
+    ],
+    "input_activation": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 1,
+        "value": 1.25
+      }
+    ],
+    "qkv": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "K",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "V",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.125
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.875
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "V",
+        "dim": 0,
+        "value": 0.625
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.625
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "K",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "V",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.125
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.875
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "K",
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "K",
+        "dim": 1,
+        "value": 1.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 1,
+        "value": 1.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.875
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "V",
+        "dim": 1,
+        "value": 1.125
+      }
+    ],
+    "attention": [
+      {
+        "seq": "base",
+        "i": 0,
+        "j": 0,
+        "weight": 1.0
+      },
+      {
+        "seq": "base",
+        "i": 1,
+        "j": 0,
+        "weight": 0.4340944527981844
+      },
+      {
+        "seq": "base",
+        "i": 1,
+        "j": 1,
+        "weight": 0.5659055472018155
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 0,
+        "weight": 0.37278871278762815
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 1,
+        "weight": 0.2859585192035131
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 2,
+        "weight": 0.34125276800885884
+      },
+      {
+        "seq": "changed",
+        "i": 0,
+        "j": 0,
+        "weight": 1.0
+      },
+      {
+        "seq": "changed",
+        "i": 1,
+        "j": 0,
+        "weight": 0.4340944527981844
+      },
+      {
+        "seq": "changed",
+        "i": 1,
+        "j": 1,
+        "weight": 0.5659055472018155
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 0,
+        "weight": 0.14324946325291768
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 1,
+        "weight": 0.31737458661054735
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 2,
+        "weight": 0.5393759501365349
+      }
+    ],
+    "context": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.36335625939795746
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.7122145802006808
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 0,
+        "value": 0.5503268778927258
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.6498910407024249
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.36335625939795746
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.7122145802006808
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 0,
+        "value": -0.36837631644286883
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.9561254388142896
+      }
+    ],
+    "readout": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "A",
+        "logit": 0.375,
+        "probability": 0.679178699175393
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "B",
+        "logit": -0.375,
+        "probability": 0.32082130082460697
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "A",
+        "logit": 0.003624484648808518,
+        "probability": 0.5018122343887039
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "B",
+        "logit": -0.003624484648808518,
+        "probability": 0.4981877656112961
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "A",
+        "logit": 0.1126906787707567,
+        "probability": 0.5561080313872674
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "B",
+        "logit": -0.1126906787707567,
+        "probability": 0.4438919686127326
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "A",
+        "logit": 0.375,
+        "probability": 0.679178699175393
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "B",
+        "logit": -0.375,
+        "probability": 0.32082130082460697
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "A",
+        "logit": 0.003624484648808518,
+        "probability": 0.5018122343887039
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "B",
+        "logit": -0.003624484648808518,
+        "probability": 0.4981877656112961
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "A",
+        "logit": -0.4232195179250068,
+        "probability": 0.3001803841253852
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "B",
+        "logit": 0.4232195179250068,
+        "probability": 0.6998196158746148
+      }
+    ],
+    "next_token_loss": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "target": "B",
+        "loss": 1.1368710061149
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "target": "A",
+        "loss": 0.68952926434124
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "target": "B",
+        "loss": 0.8121740600908371
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "target": "B",
+        "loss": 1.1368710061149
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "target": "B",
+        "loss": 0.6967782336388572
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "target": "B",
+        "loss": 0.35693266875461294
+      }
+    ],
+    "output_weight": [
+      {
+        "dim": 0,
+        "symbol": "A",
+        "weight": 0.5
+      },
+      {
+        "dim": 0,
+        "symbol": "B",
+        "weight": -0.5
+      },
+      {
+        "dim": 1,
+        "symbol": "A",
+        "weight": -0.25
+      },
+      {
+        "dim": 1,
+        "symbol": "B",
+        "weight": 0.25
+      }
+    ]
+  },
+  "after": {
+    "token": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "A"
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "B"
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "A"
+      },
+      {
+        "seq": "base",
+        "pos": 3,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "A"
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "B"
+      },
+      {
+        "seq": "changed",
+        "pos": 3,
+        "symbol": "B"
+      }
+    ],
+    "embedding": [
+      {
+        "symbol": "A",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "symbol": "A",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "symbol": "B",
+        "dim": 0,
+        "value": 0.0
+      },
+      {
+        "symbol": "B",
+        "dim": 1,
+        "value": 1.0
+      }
+    ],
+    "position_embedding": [
+      {
+        "pos": 0,
+        "dim": 0,
+        "value": 0.0
+      },
+      {
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "pos": 1,
+        "dim": 1,
+        "value": -0.25
+      },
+      {
+        "pos": 2,
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "pos": 2,
+        "dim": 1,
+        "value": 0.25
+      }
+    ],
+    "projection": [
+      {
+        "kind": "K",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "K",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.0
+      },
+      {
+        "kind": "K",
+        "src": 1,
+        "dst": 0,
+        "weight": 0.0
+      },
+      {
+        "kind": "K",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      },
+      {
+        "kind": "Q",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "Q",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.0
+      },
+      {
+        "kind": "Q",
+        "src": 1,
+        "dst": 0,
+        "weight": 0.0
+      },
+      {
+        "kind": "Q",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      },
+      {
+        "kind": "V",
+        "src": 0,
+        "dst": 0,
+        "weight": 1.0
+      },
+      {
+        "kind": "V",
+        "src": 0,
+        "dst": 1,
+        "weight": 0.5
+      },
+      {
+        "kind": "V",
+        "src": 1,
+        "dst": 0,
+        "weight": -0.5
+      },
+      {
+        "kind": "V",
+        "src": 1,
+        "dst": 1,
+        "weight": 1.0
+      }
+    ],
+    "input_activation": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 1,
+        "value": 1.25
+      }
+    ],
+    "qkv": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "K",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "V",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.125
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.875
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.75
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.25
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "V",
+        "dim": 0,
+        "value": 0.625
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.625
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "K",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "V",
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "K",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "K",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 0,
+        "value": 0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "Q",
+        "dim": 1,
+        "value": 0.75
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.125
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "kind": "V",
+        "dim": 1,
+        "value": 0.875
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "K",
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "K",
+        "dim": 1,
+        "value": 1.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 0,
+        "value": -0.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "Q",
+        "dim": 1,
+        "value": 1.25
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "V",
+        "dim": 0,
+        "value": -0.875
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "kind": "V",
+        "dim": 1,
+        "value": 1.125
+      }
+    ],
+    "attention": [
+      {
+        "seq": "base",
+        "i": 0,
+        "j": 0,
+        "weight": 1.0
+      },
+      {
+        "seq": "base",
+        "i": 1,
+        "j": 0,
+        "weight": 0.4340944527981844
+      },
+      {
+        "seq": "base",
+        "i": 1,
+        "j": 1,
+        "weight": 0.5659055472018155
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 0,
+        "weight": 0.37278871278762815
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 1,
+        "weight": 0.2859585192035131
+      },
+      {
+        "seq": "base",
+        "i": 2,
+        "j": 2,
+        "weight": 0.34125276800885884
+      },
+      {
+        "seq": "changed",
+        "i": 0,
+        "j": 0,
+        "weight": 1.0
+      },
+      {
+        "seq": "changed",
+        "i": 1,
+        "j": 0,
+        "weight": 0.4340944527981844
+      },
+      {
+        "seq": "changed",
+        "i": 1,
+        "j": 1,
+        "weight": 0.5659055472018155
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 0,
+        "weight": 0.14324946325291768
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 1,
+        "weight": 0.31737458661054735
+      },
+      {
+        "seq": "changed",
+        "i": 2,
+        "j": 2,
+        "weight": 0.5393759501365349
+      }
+    ],
+    "context": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.36335625939795746
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.7122145802006808
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 0,
+        "value": 0.5503268778927258
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.6498910407024249
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 0,
+        "value": 1.0
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "dim": 1,
+        "value": 0.5
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 0,
+        "value": 0.36335625939795746
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "dim": 1,
+        "value": 0.7122145802006808
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 0,
+        "value": -0.36837631644286883
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "dim": 1,
+        "value": 0.9561254388142896
+      }
+    ],
+    "readout": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "A",
+        "logit": 0.4108427938163329,
+        "probability": 0.6945940263855566
+      },
+      {
+        "seq": "base",
+        "pos": 0,
+        "symbol": "B",
+        "logit": -0.4108427938163329,
+        "probability": 0.3054059736144433
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "A",
+        "logit": 0.03547250157840989,
+        "probability": 0.5177288153664324
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "symbol": "B",
+        "logit": -0.03547250157840989,
+        "probability": 0.48227118463356755
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "A",
+        "logit": 0.14571188858301254,
+        "probability": 0.5723446613697271
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "symbol": "B",
+        "logit": -0.14571188858301254,
+        "probability": 0.4276553386302729
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "A",
+        "logit": 0.4108427938163329,
+        "probability": 0.6945940263855566
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "symbol": "B",
+        "logit": -0.4108427938163329,
+        "probability": 0.3054059736144433
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "A",
+        "logit": 0.03547250157840989,
+        "probability": 0.5177288153664324
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "symbol": "B",
+        "logit": -0.03547250157840989,
+        "probability": 0.48227118463356755
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "A",
+        "logit": -0.395962936039553,
+        "probability": 0.31175529699744503
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "symbol": "B",
+        "logit": 0.395962936039553,
+        "probability": 0.688244703002555
+      }
+    ],
+    "next_token_loss": [
+      {
+        "seq": "base",
+        "pos": 0,
+        "target": "B",
+        "loss": 1.186113326420191
+      },
+      {
+        "seq": "base",
+        "pos": 1,
+        "target": "A",
+        "loss": 0.658303696267008
+      },
+      {
+        "seq": "base",
+        "pos": 2,
+        "target": "B",
+        "loss": 0.8494376913894621
+      },
+      {
+        "seq": "changed",
+        "pos": 0,
+        "target": "B",
+        "loss": 1.186113326420191
+      },
+      {
+        "seq": "changed",
+        "pos": 1,
+        "target": "B",
+        "loss": 0.7292486994238278
+      },
+      {
+        "seq": "changed",
+        "pos": 2,
+        "target": "B",
+        "loss": 0.37361083131659983
+      }
+    ],
+    "output_weight": [
+      {
+        "dim": 0,
+        "symbol": "A",
+        "weight": 0.5181019642990347
+      },
+      {
+        "dim": 0,
+        "symbol": "B",
+        "weight": -0.5181019642990347
+      },
+      {
+        "dim": 1,
+        "symbol": "A",
+        "weight": -0.21451834096540356
+      },
+      {
+        "dim": 1,
+        "symbol": "B",
+        "weight": 0.21451834096540356
+      }
+    ],
+    "training_step": [
+      {
+        "step": 1,
+        "seq": "base",
+        "pos": 1,
+        "target": "A",
+        "rate": 0.1,
+        "loss_before": 0.68952926434124
+      }
+    ],
+    "output_update": [
+      {
+        "step": 1,
+        "dim": 0,
+        "symbol": "A",
+        "before": 0.5,
+        "gradient": -0.18101964299034692,
+        "after": 0.5181019642990347
+      },
+      {
+        "step": 1,
+        "dim": 0,
+        "symbol": "B",
+        "before": -0.5,
+        "gradient": 0.18101964299034692,
+        "after": -0.5181019642990347
+      },
+      {
+        "step": 1,
+        "dim": 1,
+        "symbol": "A",
+        "before": -0.25,
+        "gradient": -0.3548165903459644,
+        "after": -0.21451834096540356
+      },
+      {
+        "step": 1,
+        "dim": 1,
+        "symbol": "B",
+        "before": 0.25,
+        "gradient": 0.3548165903459644,
+        "after": 0.21451834096540356
+      }
+    ]
+  }
+}

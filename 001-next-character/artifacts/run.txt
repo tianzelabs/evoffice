@@ -1,0 +1,4 @@
+SQLite 3.50.4: 12 visible edges; forward max error 0
+Changed future token: prefix max delta 0; final logit max delta 0.535910196696
+Output-only SGD: loss 0.689529264341 -> 0.658303696267
+Step max error 0; read-only reopen max error 0; 1 step and 4 weight rows

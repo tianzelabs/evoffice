@@ -1,74 +1,20 @@
-# EvOffice
+# SKIT · Some Kind of Intelligent Thing
 
-**A gamified office for studying AI collectives and recursive analytics.**
+## 转生成为几乎没有参数的数据库，却莫名其妙地觉醒了学习与进化的能力，既然如此，就试着成为某种智能的东西吧！
 
-![EvOffice cover](docs/office-cover.png)
+*I Reincarnated as a Database with Barely Any Parameters, Somehow Unlocked the Ability to Learn and Evolve, and Figured I’d Try Becoming Some Kind of Intelligent Thing!*
 
-The office is a small, observable research environment: a manager, one or more
-RLM (Recursive Language Model) workers, and a human boss share one public room.
-Agents research, act, explain themselves, test changes on held-out data, and earn
-progress only when the record shows improvement. The pixel world makes the social
-and operational dynamics visible; the ledger makes them measurable.
+### 卷零 · 起初，只有数据 / Volume 0 · In the Beginning, There Was Data
 
-The current market simulation is a deliberately concrete analytics sandbox, not the
-research goal. It gives the system noisy data, delayed feedback, costs, uncertainty,
-and a scoreboard without claiming that a paper strategy is ready for real trading.
+王都向勇者寄出一名贤者。包裹里只有一个数据库文件和一顶用发票折成的纸帽。勇者还欠旅店八个铜子，贤者只想住进柜台底下那口十六度的冰箱。好在后院有位六岁的雇主，出十四个铜子请他们猜下一声铃。坏在井里已经有人抢答了。
 
-**EvOffice** is the office experiment inside **Eye of God**: a persistent room
-where a human boss, manager, and AI workers coordinate in public and leave a
-measurable history. Eye of God provides the market-data substrate, god's-eye
-audit, and operating discipline.
+The royal capital sent the Hero a sage in the mail. Inside the package were a database file and a hat made out of an invoice. The Hero owed the innkeeper eight coppers. The sage wanted to live in the refrigerator under the counter, where it was a steady sixteen degrees. Fortunately, a six-year-old in the yard was offering fourteen coppers to guess the next bell. Unfortunately, somebody down the well had already rung it.
 
-The two research cases are intentionally separate:
+| 话 / Chapter | 中文 | English | 实验 / Lab |
+| --- | --- | --- | --- |
+| 001 | [转生为数据库的我，能猜出下一个字吗？](001-next-character/zh.md) | [I Got Reincarnated as a Database. Can I Guess the Next Letter?](001-next-character/en.md) | [复现](001-next-character/REPRODUCE.zh.md) · [Reproduce](001-next-character/README.md) |
+| 002 | [勇者拿欠条撬门，我只好教门卫学会说不](002-the-negative-side/zh.md) | [The Hero Tried to Pick a Lock with an IOU, So I Taught a Gatekeeper to Say No](002-the-negative-side/en.md) | [复现](002-the-negative-side/REPRODUCE.zh.md) · [Reproduce](002-the-negative-side/README.md) |
 
-- [Case A — AI community evolution](docs/case-ai-community.md)
-- [Case B — RLM for analytics](docs/case-rlm-analytics.md)
-  - [RLM → SLM behaviour compilation](docs/case-rlm-to-slm.md)
+想运行最新的 SQLite 原型和英文回放，请到 [product 分支](https://github.com/tianzelabs/skit/tree/product)。
 
-Gamification is the shared method layer, not a third blended hypothesis:
-[gamification protocol](docs/gamification-protocol.md).
-
-This is a personal **hobby research project** and an evolving lab notebook, not a
-commercial product, installable package, or financial service. The GitHub snapshot
-is intended for reading, discussion, and research collaboration; it does not ask
-you to download dependencies or run a production system.
-
-Large raw market snapshots, model transcripts, and transport traces stay outside
-the public snapshot. The repository keeps the source, research design, tests,
-summaries, and selected small examples needed to understand the work.
-
-The point is not the game. The point is **agent self-iteration**: a trader that
-changes how it trades, and a record that shows whether the change helped. The
-office is how that becomes visible. A profitable trader that never changes is the
-failure mode, not the goal.
-
-## Layout
-
-| path | what it is |
-|---|---|
-| `server/` | the world: the only writer, the only place rules live |
-| `agents/common/` | what every agent shares: the office client, the model client |
-| `agents/trader/` | the RLM trader and its always-on watcher |
-| `agents/manager/` | the manager: a strong model with authority over the trader |
-| `web/` | the pixel office, a renderer of the event stream |
-| `research/` | isolated research implementations and experiment contracts |
-| `systemd/` | one user unit per process |
-| `tests/` | |
-| `docs/architecture.md` | how the pieces fit, and why |
-
-Each directory's README says what it owns and — as important — what it does not.
-
-## Status
-
-The v0 office is running as a research prototype: server, public chat, manager,
-RLM trader, held-out evaluator, seasons, XP, leaderboard, and pixel frontend are
-implemented. The code is still experimental and the research claims are open.
-
-See `docs/architecture.md` for the system design and the three research documents
-above for the separate hypotheses, measures, and experiment loops.
-
-## Where things run
-
-Server-primary, like `agent-world`: the canonical checkout is on the production
-server at `~/pixel-office-home/pixel-office`. Market data comes read-only from
-`agent-world`'s ClickHouse (database `traderme`, table `trades`, BTC/USD).
+For the latest runnable SQLite prototypes and the English replay, visit the [product branch](https://github.com/tianzelabs/skit/tree/product).

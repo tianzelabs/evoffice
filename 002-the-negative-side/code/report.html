@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKIT · 感知机实验回放</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172519; background: #f5f6ef; }
+  body { max-width: 62rem; margin: auto; padding: 1.5rem; }
+  h1, h2 { margin: 0 0 .65rem; }
+  p { line-height: 1.6; margin: .65rem 0; }
+  section { background: white; border: 1px solid #d5dacd; border-radius: .75rem; padding: 1rem; margin: 1rem 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  input, select { font: inherit; accent-color: #376344; }
+  a { color: #265e42; }
+  svg { width: 100%; max-height: 29rem; display: block; margin: .5rem auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: .38rem .5rem; text-align: left; border-bottom: 1px solid #d5dacd; }
+  pre { background: #eef1e9; padding: .7rem; overflow: auto; }
+  .positive { color: #275b9b; } .negative { color: #b24914; }
+  #step-info, #state { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>感知机实验回放</h1>
+<p>拖动滑块查看每次训练后的状态。对照组读取相同的训练点，但禁用权重和偏置更新。</p>
+<section>
+  <div class="controls">
+    <label>模型 <select id="model"><option value="enabled">启用更新</option><option value="frozen">冻结对照</option></select></label>
+    <label>散点 <select id="split"><option value="train">训练</option><option value="holdout">原始留出</option><option value="diagnostic">方向诊断</option></select></label>
+    <label>训练步 <input id="step" type="range" min="0" value="0" step="1"></label>
+    <output id="step-number" for="step"></output>
+  </div>
+  <p id="state" aria-live="polite"></p>
+  <p id="step-info"></p>
+  <a id="trace-link" href="#trace">查看这一步对应的 SQL 记录</a>
+  <svg id="plot" viewBox="0 0 410 370" role="img" aria-label="特征散点和决策边界"></svg>
+  <p><span class="positive">蓝色 +1</span>，<span class="negative">橙色 −1</span>。填色是真实类别，外圈是当前预测。黑色虚线是决策边界，黑色细圈标记当前处理的训练点。</p>
+  <table>
+    <thead><tr><th>编号</th><th>(x₁, x₂)</th><th>真实</th><th>预测</th><th>分数</th></tr></thead>
+    <tbody id="point-rows"></tbody>
+  </table>
+</section>
+<section>
+  <h2>训练结束后的留出结果</h2>
+  <table>
+    <thead><tr><th>评估集</th><th>启用更新</th><th>冻结对照</th><th>准确率差</th></tr></thead>
+    <tbody id="result-rows"></tbody>
+  </table>
+  <p>原始留出点是训练点的同方向两倍缩放。方向诊断另用八个点改变方向并靠近假设边界 x₁ = 0。两组均未用这些点训练。诊断只覆盖已选的坐标与标签规则。</p>
+</section>
+<section id="trace">
+  <h2>当前步骤的 SQLite 记录</h2>
+  <p>用模型和训练样本的联合主键定位事件。逐连接记录给出更新前的权重和变化量，事件记录给出更新前的分数、预测和偏置。</p>
+  <pre id="query"></pre>
+  <pre id="trace-rows"></pre>
+</section>
+<script type="application/json" id="report-data">REPORT_PAYLOAD</script>
+<script>
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("report-data").textContent);
+const model = byId("model");
+const split = byId("split");
+const slider = byId("step");
+const colors = { "1": "#275b9b", "-1": "#b24914" };
+const sign = value => value === 1 ? "+1" : "−1";
+const x = value => 205 + value * 77;
+const y = value => 178 - value * 72;
+const range = 2.2;
+const line = (x1, y1, x2, y2, style) =>
+    `<line x1="${x(x1)}" y1="${y(y1)}" x2="${x(x2)}" y2="${y(y2)}" ${style}/>`;
+const cellRow = values => "<tr>" + values.map(value => `<td>${value}</td>`).join("") + "</tr>";
+
+function render() {
+    const events = data.events.filter(row => row.neuron_id === model.value);
+    slider.max = events.length;
+    const step = Number(slider.value);
+    const current = events[step - 1];
+    const source = current || events[0];
+    const [w1, w2] = source.connections.map(row => row.weight_before + (current ? row.weight_delta : 0));
+    const bias = source.bias_before + (current ? source.bias_delta : 0);
+    const hasBoundary = w1 !== 0 || w2 !== 0;
+    byId("step-number").textContent = `${step} / ${events.length}`;
+    byId("state").textContent = `权重 (${w1}, ${w2}) · 偏置 ${bias}${hasBoundary ? "" : " · 无单一分界线"}`;
+    byId("step-info").textContent = current
+        ? `刚处理训练点 ${current.position}，更新前分数 ${current.score}，预测 ${sign(current.prediction)}，真实 ${sign(current.label)}。`
+        : "初始状态，尚未处理训练点。";
+    byId("trace-link").hidden = !current;
+    byId("query").textContent = current ? [
+        "SELECT t.*, c.feature_name, c.weight_before, c.weight_delta",
+        "FROM training_event AS t",
+        "JOIN connection_event AS c USING (neuron_id, example_id)",
+        `WHERE t.neuron_id = '${current.neuron_id}' AND t.example_id = ${current.example_id}`,
+        "ORDER BY c.feature_name;"
+    ].join("\n") : "选择训练步 1 或之后的步骤。";
+    byId("trace-rows").textContent = current ? JSON.stringify(current, null, 2) : "";
+
+    let chart = '<defs><clipPath id="frame"><rect x="35" y="19" width="340" height="318"/></clipPath></defs>';
+    for (const tick of [-2, -1, 0, 1, 2]) {
+        const grid = `stroke="${tick === 0 ? "#7d887f" : "#e0e5df"}"`;
+        chart += line(-range, tick, range, tick, grid) + line(tick, -range, tick, range, grid);
+        chart += `<text x="${x(tick)}" y="354" text-anchor="middle">${tick}</text>`;
+        chart += `<text x="30" y="${y(tick) + 4}" text-anchor="end">${tick}</text>`;
+    }
+    chart += '<text x="383" y="354">x₁</text><text x="14" y="21">x₂</text>';
+    if (hasBoundary) {
+        const style = 'clip-path="url(#frame)" stroke="#172519" stroke-width="2" stroke-dasharray="6 4"';
+        chart += Math.abs(w1) >= Math.abs(w2)
+            ? line((-bias + w2 * range) / w1, -range, (-bias - w2 * range) / w1, range, style)
+            : line(-range, (-bias + w1 * range) / w2, range, (-bias - w1 * range) / w2, style);
+    }
+    const displayed = data.points.filter(point => point.split === split.value);
+    const pointRows = [];
+    for (const point of displayed) {
+        const stored = step === events.length && data.predictions.find(row =>
+            row.split === point.split && row.id === point.id && row.neuron_id === model.value);
+        const score = stored ? stored.score : w1 * point.x1 + w2 * point.x2 + bias;
+        const predicted = stored ? stored.prediction : (score >= 0 ? 1 : -1);
+        const center = `cx="${x(point.x1)}" cy="${y(point.x2)}"`;
+        if (point.split === "train" && point.id === current?.example_id) {
+            chart += `<circle ${center} r="12" fill="none" stroke="#172519"/>`;
+        }
+        chart += `<circle ${center} r="7" fill="${colors[point.label]}" stroke="white" stroke-width="3"/>`;
+        chart += `<circle ${center} r="8" fill="none" stroke="${colors[predicted]}" stroke-width="2.5"/>`;
+        pointRows.push(cellRow([point.position, `(${point.x1}, ${point.x2})`, sign(point.label), sign(predicted), score]));
+    }
+    byId("plot").innerHTML = chart;
+    byId("point-rows").innerHTML = pointRows.join("");
+}
+
+for (const control of [model, split, slider]) {
+    control.addEventListener("input", render);
+}
+byId("result-rows").innerHTML = [["holdout", "原始留出"], ["diagnostic", "方向诊断"]].map(([group, label]) => {
+    const counts = ["enabled", "frozen"].map(condition => {
+        const rows = data.predictions.filter(row => row.split === group && row.neuron_id === condition);
+        return [rows.filter(row => row.label === row.prediction).length, rows.length];
+    });
+    const [enabled, frozen] = counts;
+    const gap = 100 * (enabled[0] / enabled[1] - frozen[0] / frozen[1]);
+    return cellRow([label, enabled.join("/"), frozen.join("/"), `${gap > 0 ? "+" : ""}${gap} 个百分点`]);
+}).join("");
+render();
+</script>
+</body>
+</html>

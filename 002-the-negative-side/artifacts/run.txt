@@ -1,0 +1,29 @@
+First run
+New training events: 8
+enabled holdout 1: label=-1 prediction=-1 score=-4
+enabled holdout 2: label=1 prediction=1 score=4
+enabled holdout 3: label=-1 prediction=-1 score=-4
+enabled holdout 4: label=1 prediction=1 score=4
+frozen holdout 1: label=-1 prediction=1 score=0
+frozen holdout 2: label=1 prediction=1 score=0
+frozen holdout 3: label=-1 prediction=1 score=0
+frozen holdout 4: label=1 prediction=1 score=0
+enabled: 4/4 correct
+frozen: 2/4 correct
+Enabled minus frozen: +50 percentage points
+Saved training events: 8
+
+Reopen and repeat
+New training events: 0
+enabled holdout 1: label=-1 prediction=-1 score=-4
+enabled holdout 2: label=1 prediction=1 score=4
+enabled holdout 3: label=-1 prediction=-1 score=-4
+enabled holdout 4: label=1 prediction=1 score=4
+frozen holdout 1: label=-1 prediction=1 score=0
+frozen holdout 2: label=1 prediction=1 score=0
+frozen holdout 3: label=-1 prediction=1 score=0
+frozen holdout 4: label=1 prediction=1 score=0
+enabled: 4/4 correct
+frozen: 2/4 correct
+Enabled minus frozen: +50 percentage points
+Saved training events: 8
